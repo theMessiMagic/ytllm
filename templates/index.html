@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Notebook</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-950 text-white min-h-screen">
+
+    <div class="max-w-7xl mx-auto p-8">
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+
+            <h1 class="text-4xl font-bold">
+                🎥 YouTube Notebook
+            </h1>
+
+            <form action="/process" method="POST" class="flex gap-3">
+
+                <input
+                    type="text"
+                    name="video_url"
+                    placeholder="Paste YouTube URL..."
+                    required
+                    class="w-[500px] max-w-full p-3 rounded-xl bg-gray-800 border border-gray-700 text-white focus:outline-none focus:border-blue-500"
+                >
+
+                <button
+                    type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 px-6 rounded-xl font-semibold"
+                >
+                    Add Video
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Section Title -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-semibold">
+                Recent Videos
+            </h2>
+        </div>
+
+        <!-- No Videos -->
+        {% if videos|length == 0 %}
+
+        <div class="bg-gray-900 rounded-2xl p-10 text-center border border-gray-800">
+
+            <h3 class="text-2xl font-bold mb-3">
+                No videos yet
+            </h3>
+
+            <p class="text-gray-400">
+                Paste a YouTube URL above and create your first notebook.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+            {% for video in videos %}
+
+            <a href="/video/{{ video.video_id }}" class="group">
+
+                <div class="bg-gray-900 rounded-2xl overflow-hidden border border-gray-800 hover:border-blue-500 hover:scale-[1.02] transition duration-200">
+
+                    {% if video.thumbnail_url %}
+                    <img
+                        src="{{ video.thumbnail_url }}"
+                        alt="{{ video.title }}"
+                        class="w-full h-48 object-cover"
+                    >
+                    {% endif %}
+
+                    <div class="p-4">
+
+                        <h3 class="font-semibold text-lg line-clamp-2 mb-2">
+                            {{ video.title }}
+                        </h3>
+
+                        <div class="text-sm text-gray-400">
+                            💬 {{ video.chat_history|length }} messages
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
